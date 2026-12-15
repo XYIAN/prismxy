@@ -102,3 +102,7 @@ Deployed on Netlify from `main` with the Next.js runtime. `netlify.toml` pins th
 the build command (`npm run build`) is set in the Netlify UI.
 
 See [CHANGELOG.md](CHANGELOG.md) for the history.
+
+## License
+
+[MIT](LICENSE)
