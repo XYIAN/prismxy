@@ -1,0 +1,30 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # eslint-config-next 16 supports TypeScript < 6.1
+      - dependency-name: typescript
+        versions: ['>=6.1']
+      # PrimeReact 10.x / PrimeIcons 7.x are the last MIT-licensed lines
+      - dependency-name: primereact
+        versions: ['>=11']
+      - dependency-name: primeicons
+        versions: ['>=8']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - '*'
