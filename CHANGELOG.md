@@ -5,7 +5,42 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.7.1] - 2024-12-19
+> **About the dates and the older entries.** Until December 2026 every entry below carried the date
+> 2024-12-19, which is before this repository existed (first commit: 2025-07-14). The dates have
+> been corrected from the git history: each one is the author date of the commit that set that
+> version in `package.json` (0.6.0 was never set there; it uses the commit that added its entry).
+> The commits are listed in the table at the end of this file.
+>
+> Only the dates were corrected. The text of entries 0.1.0 to 0.6.0 was rewritten in the 0.7.1
+> commit and has not been re-checked against the code of each version, so read it as a summary
+> rather than a precise record. Versions 0.3.1, 0.5.1, 0.5.2, 0.5.3 and 0.6.1 exist in the git
+> history but have no entry here.
+
+## [Unreleased]
+
+### Changed
+
+- Next.js 14.2.30 -> 16.5.1 and React 18 -> 19.3.1; `params` on `/user/[slug]` is now async.
+- ESLint 8 -> 10 with a native flat config; `npm run lint` now runs `eslint .`.
+- TypeScript 5 -> 6.0.
+- PrimeReact pinned to 10.9.9 and PrimeIcons to 7.0.0; Tailwind CSS pinned to 3.4.
+- Node.js 26 pinned in `.nvmrc`, `netlify.toml` and CI; `engines.node` is `>=24`.
+- README rewritten to describe what the app does today, with screenshots and the live URL.
+
+### Added
+
+- GitHub Actions CI (lint, type-check, build) and Dependabot.
+
+### Fixed
+
+- CHANGELOG dates (see the note above).
+- Lint errors found by the first working lint run.
+
+### Security
+
+- `npm audit` findings: 24 -> 0 (6 -> 0 in production dependencies).
+
+## [0.7.1] - 2025-07-16
 
 ### Added
 
@@ -40,7 +75,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Component Architecture**: Improved component reusability and type safety
 - **Performance**: Reduced bundle size through import cleanup
 
-## [0.7.0] - 2024-12-19
+## [0.7.0] - 2025-07-15
 
 ### Added
 
@@ -64,7 +99,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Code Quality**: Improved maintainability and developer experience
 - **Performance**: Optimized component rendering and bundle size
 
-## [0.6.0] - 2024-12-19
+## [0.6.0] - 2025-07-14
 
 ### Added
 
@@ -86,7 +121,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Tailwind Configuration**: Fixed PostCSS and global style integration
 - **Responsive Design**: Improved mobile-first approach across all components
 
-## [0.5.0] - 2024-12-19
+## [0.5.0] - 2025-07-14
 
 ### Added
 
@@ -108,7 +143,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Styling Conflicts**: Resolved CSS import and component style issues
 - **Responsive Layout**: Fixed mobile responsiveness across all pages
 
-## [0.4.0] - 2024-12-19
+## [0.4.0] - 2025-07-14
 
 ### Added
 
@@ -124,7 +159,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Code Organization**: Improved file structure and component hierarchy
 - **Type Safety**: Enhanced TypeScript integration throughout the codebase
 
-## [0.3.0] - 2024-12-19
+## [0.3.0] - 2025-07-14
 
 ### Added
 
@@ -139,7 +174,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Component Structure**: Improved modularity and reusability
 - **Theme Management**: Centralized theme system with better color management
 
-## [0.2.0] - 2024-12-19
+## [0.2.0] - 2025-07-14
 
 ### Added
 
@@ -154,7 +189,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Component Architecture**: Improved component structure and styling
 - **Visual Effects**: Enhanced animations and visual appeal
 
-## [0.1.0] - 2024-12-19
+## [0.1.0] - 2025-07-14
 
 ### Added
 
@@ -168,3 +203,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Chart Integration**: Chart.js for data visualization
 - **Component Library**: PrimeReact components for consistent UI
 - **Type Safety**: Comprehensive TypeScript types and interfaces
+
+## Version history in git
+
+| Version | Date | Commit |
+| --- | --- | --- |
+| 0.7.1 | 2025-07-16 | `31058f1` |
+| 0.7.0 | 2025-07-15 | `de18dd4` |
+| 0.6.1 | 2025-07-14 | `be22dff` (also added the 0.6.0 entry) |
+| 0.5.3 | 2025-07-14 | `30801e0` |
+| 0.5.2 | 2025-07-14 | `1dc5808` |
+| 0.5.1 | 2025-07-14 | `ed77084` |
+| 0.5.0 | 2025-07-14 | `94bbea4` |
+| 0.4.0 | 2025-07-14 | `fdbe701` |
+| 0.3.1 | 2025-07-14 | `569f919` |
+| 0.3.0 | 2025-07-14 | `2c928d3` |
+| 0.2.0 | 2025-07-14 | `618a51d` |
+| 0.1.0 | 2025-07-14 | `dda518a` |
