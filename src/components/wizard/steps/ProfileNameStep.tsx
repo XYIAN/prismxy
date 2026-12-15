@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { Message } from 'primereact/message';
 import BaseInput from '@/components/common/BaseInput';
 
 interface ProfileNameStepProps {

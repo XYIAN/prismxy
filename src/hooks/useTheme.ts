@@ -12,6 +12,9 @@ export const useTheme = () => {
     const savedTheme = localStorage.getItem('prismxy-theme');
     if (savedTheme) {
       const theme = THEMES.find(t => t.id === savedTheme) || DEFAULT_THEME;
+      // The saved theme lives in localStorage, which the server cannot read. It is applied
+      // after mount on purpose so the first client render matches the server HTML.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCurrentTheme(theme);
     }
   }, []);
