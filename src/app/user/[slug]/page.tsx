@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { use } from 'react';
 import { notFound } from 'next/navigation';
 import { Profile, ProfileSection } from '@/types';
 import ProfileHeader from '@/components/profile/ProfileHeader';
@@ -116,13 +116,14 @@ const mockProfiles: Profile[] = [
 ];
 
 interface UserProfilePageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export default function UserProfilePage({ params }: UserProfilePageProps) {
-  const profile = mockProfiles.find(p => p.slug === params.slug);
+  const { slug } = use(params);
+  const profile = mockProfiles.find(p => p.slug === slug);
 
   if (!profile || !profile.isPublic) {
     notFound();
