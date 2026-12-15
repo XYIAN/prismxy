@@ -1,5 +1,7 @@
 # Prismxy
 
+[![CI](https://github.com/XYIAN/prismxy/actions/workflows/ci.yml/badge.svg)](https://github.com/XYIAN/prismxy/actions/workflows/ci.yml)
+
 A next-gen, visually immersive personal profile platform. Sleek, glossy, and fully customizable.
 
 ## ✨ Features
