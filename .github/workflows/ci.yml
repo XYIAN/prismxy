@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   build:
-    name: Type-check and build
+    name: Lint, type-check and build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -26,9 +26,8 @@ jobs:
 
       - run: npm ci
 
-      # `npm run lint` (`next lint`) is not run yet: on today's main it opens an
-      # interactive setup prompt instead of linting. The step is added by the
-      # PR that migrates lint to ESLint 10 flat config.
+      - name: Lint
+        run: npm run lint
 
       - name: Type-check
         run: npm run type-check

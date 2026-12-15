@@ -25,5 +25,5 @@ export const usePrismAnimation = (particles: PrismParticle[], config: AnimationC
     };
   }, [particles, config]);
 
-  return animationRef.current;
+  return animationRef;
 };
