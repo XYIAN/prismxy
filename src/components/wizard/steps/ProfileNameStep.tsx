@@ -27,7 +27,7 @@ const ProfileNameStep: React.FC<ProfileNameStepProps> = ({
           onChange={e => onNameChange(e.target.value)}
           placeholder="Enter your profile name..."
           error={nameError}
-          helperText={`This will be your profile URL: prismxy.com/user/${
+          helperText={`This will be your profile path: /user/${
             profileSlug || 'your-name'
           }`}
           autoFocus

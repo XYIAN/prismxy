@@ -261,8 +261,8 @@ export default function CreateProfile() {
             <span>{profileData.name}</span>
           </div>
           <div className="flex justify-between">
-            <span className="font-medium">URL:</span>
-            <span className="text-blue-500">prismxy.com/user/{profileData.slug}</span>
+            <span className="font-medium">Path:</span>
+            <span className="text-blue-500">/user/{profileData.slug}</span>
           </div>
           <div className="flex justify-between">
             <span className="font-medium">Theme:</span>
