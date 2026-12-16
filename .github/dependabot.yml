@@ -19,6 +19,10 @@ updates:
         versions: ['>=11']
       - dependency-name: primeicons
         versions: ['>=8']
+      # PrimeFlex 4 writes its colour classes against --p-* variables, which no
+      # PrimeReact 10 theme defines, so they render as nothing. Stay on PrimeFlex 3.
+      - dependency-name: primeflex
+        versions: ['>=4']
 
   - package-ecosystem: github-actions
     directory: /
