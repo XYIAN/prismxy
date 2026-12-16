@@ -25,7 +25,7 @@ export const PROFILE_DATA: Profile = {
         title: 'Full-Stack Developer & Creative Technologist',
         name: 'Alex Chen',
         bio: 'Passionate about creating immersive digital experiences that blend cutting-edge technology with stunning visual design. Specializing in React, Next.js, and creative coding.',
-        avatar: '/avatar.jpg',
+        avatar: '/icon1.png',
         stats: {
           profileViews: 15420,
           projectsCompleted: 47,

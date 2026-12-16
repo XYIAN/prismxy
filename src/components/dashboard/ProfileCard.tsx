@@ -5,6 +5,7 @@ import Link from 'next/link';
 import BaseCard from '@/components/common/BaseCard';
 import BaseButton from '@/components/common/BaseButton';
 import { Profile } from '@/types';
+import { formatDate } from '@/utils';
 
 interface ProfileCardProps {
   profile: Profile;
@@ -33,7 +34,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ profile, onDelete }) => {
       <div className="space-y-3 mb-6">
         <div className="flex items-center gap-2 text-sm opacity-80">
           <i className="pi pi-calendar" />
-          <span>Created {profile.createdAt.toLocaleDateString()}</span>
+          <span>Created {formatDate(profile.createdAt)}</span>
         </div>
         <div className="flex items-center gap-2 text-sm opacity-80">
           <i className="pi pi-palette" />
@@ -46,12 +47,6 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ profile, onDelete }) => {
       </div>
 
       <div className="flex gap-2">
-        <Link href={`/create/${profile.id}`} className="flex-1">
-          <BaseButton variant="outline" size="sm" className="w-full">
-            <i className="pi pi-pencil mr-2" />
-            Edit
-          </BaseButton>
-        </Link>
         <Link href={`/user/${profile.slug}`} className="flex-1">
           <BaseButton variant="ghost" size="sm" className="w-full">
             <i className="pi pi-eye mr-2" />

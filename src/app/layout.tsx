@@ -77,8 +77,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
-        <link rel="icon" href="/icon1.png" />
-        <link rel="apple-touch-icon" href="/icon-lg.png" />
         <meta name="theme-color" content="#00d4ff" />
         <meta
           name="viewport"

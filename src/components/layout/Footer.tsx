@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 
 const Footer: React.FC = () => (
@@ -9,7 +10,7 @@ const Footer: React.FC = () => (
         <div className="space-y-4">
           <div className="flex items-center space-x-3">
             <div className="relative w-8 h-8">
-              <img src="/icon1.png" alt="Prismxy" className="object-cover rounded-lg" />
+              <Image src="/icon1.png" alt="Prismxy" fill sizes="32px" className="object-cover rounded-lg" />
             </div>
             <span className="text-lg font-bold text-gradient">Prismxy</span>
           </div>
