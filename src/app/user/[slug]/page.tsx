@@ -7,6 +7,7 @@ import ProfileHeader from '@/components/profile/ProfileHeader';
 import ProfileHeroSection from '@/components/profile/ProfileHeroSection';
 import ProfileSkillsSection from '@/components/profile/ProfileSkillsSection';
 import ProfileFooter from '@/components/profile/ProfileFooter';
+import SampleNotice from '@/components/common/SampleNotice';
 
 // Mock data - replace with actual data fetching
 const mockProfiles: Profile[] = [
@@ -163,6 +164,11 @@ export default function UserProfilePage({ params }: UserProfilePageProps) {
     >
       <ProfileHeader primaryColor={profile.customColors.primary} />
       <main className="pt-16">
+        <div className="px-4 pt-6">
+          <SampleNotice>
+            This profile is a fictional example. The name, bio and numbers are made up.
+          </SampleNotice>
+        </div>
         {profile.sections
           .filter(section => section.isEnabled)
           .sort((a, b) => a.order - b.order)
