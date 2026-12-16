@@ -1,2 +1,2 @@
 // Barrel file for utils
-export { formatDate } from './formatDate';
+export { formatDate, formatLocalDate, formatNumber } from './formatDate';
