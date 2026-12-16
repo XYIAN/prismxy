@@ -12,6 +12,7 @@ import 'tailwindcss/tailwind.css';
 
 import { PrimeReactProvider } from 'primereact/api';
 import PrismBackground from '@/components/visuals/PrismBackground';
+import ThemeLoadingOverlay from '@/components/visuals/ThemeLoadingOverlay';
 import Footer from '@/components/layout/Footer';
 
 const inter = Inter({ subsets: ['latin'] });
@@ -88,6 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={inter.className}>
         <PrimeReactProvider>
           <PrismBackground />
+          <ThemeLoadingOverlay />
           <div className="min-h-screen flex flex-col">
             <main className="flex-1">{children}</main>
             <Footer />
