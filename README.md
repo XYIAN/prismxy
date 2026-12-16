@@ -53,7 +53,7 @@ switcher; the chosen theme is shared by every component and kept in `localStorag
 | React | 19.3.1 |
 | TypeScript | 6.0 |
 | PrimeReact / PrimeIcons / PrimeFlex | 10.9.9 / 7.0.0 / 3.3 |
-| Tailwind CSS | 3.4 |
+| Tailwind CSS | 4 (CSS-first config in `src/app/tailwind.css`) |
 | Sass | 1.x |
 | ESLint | 10 (flat config, `eslint-config-next` 16.5.1) |
 

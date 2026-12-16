@@ -51,7 +51,7 @@ const ContactSection: React.FC = () => {
                 Let&apos;s Connect
               </h3>
               <p
-                className="text-base sm:text-lg leading-relaxed"
+                className="text-base sm:text-lg leading-relaxed sm:leading-7"
                 style={{ color: currentTheme.textSecondary }}
               >
                 Prismxy is a front-end prototype, so the form on this page is a demo and does not

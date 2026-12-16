@@ -26,42 +26,42 @@ const LANDING_DATA = {
         title: 'Customizable Themes',
         description:
           'Pick a theme and a font, or set your own colors with the color picker in the profile wizard.',
-        gradient: 'bg-gradient-to-r from-cyan-400 to-blue-500',
+        gradient: 'bg-linear-to-r/srgb from-cyan-400 to-blue-500',
       },
       {
         icon: 'pi pi-th-large',
         title: 'Flexible Sections',
         description:
           'Add, remove, and reorder sections to match your needs. Hero, skills, portfolio, and more.',
-        gradient: 'bg-gradient-to-r from-purple-400 to-pink-500',
+        gradient: 'bg-linear-to-r/srgb from-purple-400 to-pink-500',
       },
       {
         icon: 'pi pi-mobile',
         title: 'Mobile First',
         description:
           'A responsive layout that adapts to desktop, tablet, and mobile screens.',
-        gradient: 'bg-gradient-to-r from-green-400 to-teal-500',
+        gradient: 'bg-linear-to-r/srgb from-green-400 to-teal-500',
       },
       {
         icon: 'pi pi-bolt',
         title: 'Lightning Fast',
         description:
           'Built with Next.js, so pages are prerendered at build time and served as static files.',
-        gradient: 'bg-gradient-to-r from-orange-400 to-red-500',
+        gradient: 'bg-linear-to-r/srgb from-orange-400 to-red-500',
       },
       {
         icon: 'pi pi-share-alt',
         title: 'Profile Pages',
         description:
           'Each profile gets its own /user/<name> page. In this prototype only two sample profiles exist.',
-        gradient: 'bg-gradient-to-r from-indigo-400 to-purple-500',
+        gradient: 'bg-linear-to-r/srgb from-indigo-400 to-purple-500',
       },
       {
         icon: 'pi pi-github',
         title: 'Open Source',
         description:
           'Prismxy is a front-end prototype released under the MIT license. Read the code on GitHub.',
-        gradient: 'bg-gradient-to-r from-pink-400 to-rose-500',
+        gradient: 'bg-linear-to-r/srgb from-pink-400 to-rose-500',
       },
     ],
   },

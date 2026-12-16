@@ -1,13 +1,17 @@
 @use 'sass:math';
 
+// Cascade layer order. This must come first in the first stylesheet the page loads. PrimeReact puts
+// its injected component styles in `@layer primereact`; keeping it lowest reproduces the Tailwind 3
+// look, where Tailwind's resets overrode those styles. Tailwind's utilities sit on top, so a utility
+// such as `text-transparent` still beats the element rules below.
+@layer primereact, theme, base, components, utilities;
+
 // Import Google Fonts
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800;900&family=Roboto:wght@300;400;500;700;900&display=swap');
 
 // Reset and base styles
 * {
   box-sizing: border-box;
-  padding: 0;
-  margin: 0;
 }
 
 html,
@@ -16,7 +20,7 @@ body {
   overflow-x: hidden;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
     'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-  line-height: 1.6;
+  line-height: 1.5; // what Tailwind 3's preflight applied; keeps the page looking the same
   color: #ffffff;
   background: #0a0a0a;
 }
@@ -26,32 +30,34 @@ body {
   min-height: 100vh;
 }
 
-// Ensure all text is visible by default
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-span,
-div,
-a,
-button,
-input,
-textarea,
-label {
-  color: inherit;
-  opacity: 1 !important;
-}
+@layer base {
+  // Ensure all text is visible by default
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  span,
+  div,
+  a,
+  button,
+  input,
+  textarea,
+  label {
+    color: inherit;
+    opacity: 1 !important;
+  }
 
-// Remove any inherited opacity from parent elements
-section,
-div,
-main,
-header,
-footer {
-  opacity: 1 !important;
+  // Remove any inherited opacity from parent elements
+  section,
+  div,
+  main,
+  header,
+  footer {
+    opacity: 1 !important;
+  }
 }
 
 // Smooth scrolling

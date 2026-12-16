@@ -10,7 +10,7 @@ const ThemeLoadingOverlay: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center backdrop-blur-sm"
+      className="fixed inset-0 z-9999 flex items-center justify-center backdrop-blur-sm"
       style={{
         backgroundColor: `${currentTheme.background}CC`,
         transition: 'all 0.5s ease-in-out',
