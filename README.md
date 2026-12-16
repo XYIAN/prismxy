@@ -22,9 +22,8 @@ This is a UI prototype. There is no backend, no database and no sign-in.
 - Every profile, project and statistic shown is sample data hard-coded in `src/constants/` and in
   the page files.
 - The profile wizard and the dashboard keep their state in memory. Nothing you enter is sent
-  anywhere, and it is gone when you reload. Finishing the wizard redirects to `/user/<your-slug>`,
-  which is a 404 unless the slug is one of the two sample profiles, because the new profile is
-  never stored.
+  anywhere, and it is gone when you reload. Finishing the wizard shows a message saying so,
+  because new profiles are never stored.
 - The contact form does not send messages.
 - The privacy policy and terms pages contain placeholder text, not a real policy.
 
