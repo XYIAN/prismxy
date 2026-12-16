@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 const ROUTES = [
   '/',
@@ -30,14 +30,13 @@ for (const route of ROUTES) {
   });
 }
 
-test('an unknown route is a real 404', async ({ page }) => {
-  const response = await page.goto('/junk-xyz');
-  expect(response?.status()).toBe(404);
+// Status-only checks go through the request API: no page, so no stylesheets or images to wait for.
+test('an unknown route is a real 404', async ({ request }) => {
+  expect((await request.get('/junk-xyz')).status()).toBe(404);
 });
 
-test('an unknown profile slug is a real 404', async ({ page }) => {
-  const response = await page.goto('/user/nope');
-  expect(response?.status()).toBe(404);
+test('an unknown profile slug is a real 404', async ({ request }) => {
+  expect((await request.get('/user/nope')).status()).toBe(404);
 });
 
 test('sitemap.xml and robots.txt are served', async ({ request }) => {
