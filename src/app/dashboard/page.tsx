@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import BaseButton from '@/components/common/BaseButton';
 import ProfileList from '@/components/dashboard/ProfileList';
 import CreateProfileDialog from '@/components/dashboard/CreateProfileDialog';
+import SampleNotice from '@/components/common/SampleNotice';
 import { Profile } from '@/types';
 
 // Mock data - replace with actual data fetching
@@ -111,6 +112,11 @@ export default function Dashboard() {
             Create New Profile
           </BaseButton>
         </div>
+
+        <SampleNotice className="mb-6">
+          &ldquo;Professional Portfolio&rdquo; and &ldquo;Creative Showcase&rdquo; are example
+          profiles. Profiles you create here are not saved.
+        </SampleNotice>
 
         {/* Profiles List */}
         <ProfileList
