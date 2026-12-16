@@ -14,7 +14,7 @@ export const PORTFOLIO_DATA: PortfolioItem[] = [
       "Anime.js",
       "PrimeReact",
     ],
-    liveUrl: "https://prismxy.com",
+    liveUrl: "https://prismxy.netlify.app",
     githubUrl: "https://github.com/alexchen/prismxy",
     featured: true,
   },

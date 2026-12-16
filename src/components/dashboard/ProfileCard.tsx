@@ -5,13 +5,16 @@ import Link from 'next/link';
 import BaseCard from '@/components/common/BaseCard';
 import BaseButton from '@/components/common/BaseButton';
 import { Profile } from '@/types';
+import { formatDate, formatLocalDate } from '@/utils';
 
 interface ProfileCardProps {
   profile: Profile;
+  /** Sample profiles have a page at /user/<slug>; profiles made on the dashboard do not. */
+  isSample?: boolean;
   onDelete: (profileId: string) => void;
 }
 
-const ProfileCard: React.FC<ProfileCardProps> = ({ profile, onDelete }) => {
+const ProfileCard: React.FC<ProfileCardProps> = ({ profile, isSample = false, onDelete }) => {
   return (
     <BaseCard className="border-0 shadow-lg hover:shadow-xl transition-shadow">
       <div className="flex justify-between items-start mb-4">
@@ -33,7 +36,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ profile, onDelete }) => {
       <div className="space-y-3 mb-6">
         <div className="flex items-center gap-2 text-sm opacity-80">
           <i className="pi pi-calendar" />
-          <span>Created {profile.createdAt.toLocaleDateString()}</span>
+          <span>Created {isSample ? formatDate(profile.createdAt) : formatLocalDate(profile.createdAt)}</span>
         </div>
         <div className="flex items-center gap-2 text-sm opacity-80">
           <i className="pi pi-palette" />
@@ -46,18 +49,16 @@ const ProfileCard: React.FC<ProfileCardProps> = ({ profile, onDelete }) => {
       </div>
 
       <div className="flex gap-2">
-        <Link href={`/create/${profile.id}`} className="flex-1">
-          <BaseButton variant="outline" size="sm" className="w-full">
-            <i className="pi pi-pencil mr-2" />
-            Edit
-          </BaseButton>
-        </Link>
-        <Link href={`/user/${profile.slug}`} className="flex-1">
-          <BaseButton variant="ghost" size="sm" className="w-full">
-            <i className="pi pi-eye mr-2" />
-            View
-          </BaseButton>
-        </Link>
+        {isSample ? (
+          <Link href={`/user/${profile.slug}`} className="flex-1">
+            <BaseButton variant="ghost" size="sm" className="w-full">
+              <i className="pi pi-eye mr-2" />
+              View
+            </BaseButton>
+          </Link>
+        ) : (
+          <p className="flex-1 text-sm opacity-60 self-center">No public page yet (demo)</p>
+        )}
         <BaseButton variant="danger" size="sm" onClick={() => onDelete(profile.id)}>
           <i className="pi pi-trash" />
         </BaseButton>

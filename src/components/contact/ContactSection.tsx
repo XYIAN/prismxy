@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useTheme } from '@/hooks';
+import { REPO_URL } from '@/constants/site';
 import { Card } from 'primereact/card';
 import { InputText } from 'primereact/inputtext';
 import { InputTextarea } from 'primereact/inputtextarea';
@@ -14,9 +15,11 @@ const ContactSection: React.FC = () => {
     email: '',
     message: '',
   });
+  const [submitted, setSubmitted] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
+    setSubmitted(false);
     setFormData(prev => ({
       ...prev,
       [name]: value,
@@ -25,8 +28,9 @@ const ContactSection: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log('Form submitted:', formData);
+    // There is no backend: nothing is sent or stored. Say so instead of failing silently.
+    setFormData({ name: '', email: '', message: '' });
+    setSubmitted(true);
   };
 
   return (
@@ -50,8 +54,8 @@ const ContactSection: React.FC = () => {
                 className="text-base sm:text-lg leading-relaxed"
                 style={{ color: currentTheme.textSecondary }}
               >
-                I&apos;m always open to discussing new opportunities, interesting projects, or just
-                having a chat about technology and innovation.
+                Prismxy is a front-end prototype, so the form on this page is a demo and does not
+                send messages. To reach the author, open an issue on the GitHub repository.
               </p>
             </div>
 
@@ -64,54 +68,16 @@ const ContactSection: React.FC = () => {
                     boxShadow: `0 0 20px ${currentTheme.primary}40`,
                   }}
                 >
-                  <i className="pi pi-envelope" style={{ color: currentTheme.primary }} />
+                  <i className="pi pi-github" style={{ color: currentTheme.primary }} />
                 </div>
                 <div>
                   <p className="font-semibold" style={{ color: currentTheme.text }}>
-                    Email
+                    GitHub
                   </p>
                   <p className="text-sm" style={{ color: currentTheme.textSecondary }}>
-                    hello@prismxy.dev
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center space-x-4">
-                <div
-                  className="w-12 h-12 rounded-full flex items-center justify-center text-xl animate-glow"
-                  style={{
-                    backgroundColor: `${currentTheme.primary}20`,
-                    boxShadow: `0 0 20px ${currentTheme.primary}40`,
-                  }}
-                >
-                  <i className="pi pi-map-marker" style={{ color: currentTheme.primary }} />
-                </div>
-                <div>
-                  <p className="font-semibold" style={{ color: currentTheme.text }}>
-                    Location
-                  </p>
-                  <p className="text-sm" style={{ color: currentTheme.textSecondary }}>
-                    San Francisco, CA
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center space-x-4">
-                <div
-                  className="w-12 h-12 rounded-full flex items-center justify-center text-xl animate-glow"
-                  style={{
-                    backgroundColor: `${currentTheme.primary}20`,
-                    boxShadow: `0 0 20px ${currentTheme.primary}40`,
-                  }}
-                >
-                  <i className="pi pi-clock" style={{ color: currentTheme.primary }} />
-                </div>
-                <div>
-                  <p className="font-semibold" style={{ color: currentTheme.text }}>
-                    Response Time
-                  </p>
-                  <p className="text-sm" style={{ color: currentTheme.textSecondary }}>
-                    Within 24 hours
+                    <a href={`${REPO_URL}/issues`} className="underline">
+                      Open an issue on the repository
+                    </a>
                   </p>
                 </div>
               </div>
@@ -200,6 +166,12 @@ const ContactSection: React.FC = () => {
                   placeholder="Tell me about your project..."
                 />
               </div>
+
+              {submitted && (
+                <p role="status" className="text-sm" style={{ color: currentTheme.textSecondary }}>
+                  This is a demo form: nothing was sent or stored.
+                </p>
+              )}
 
               <Button
                 type="submit"

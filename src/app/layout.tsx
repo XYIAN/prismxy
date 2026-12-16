@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.scss';
 
@@ -12,7 +12,9 @@ import 'tailwindcss/tailwind.css';
 
 import { PrimeReactProvider } from 'primereact/api';
 import PrismBackground from '@/components/visuals/PrismBackground';
+import ThemeLoadingOverlay from '@/components/visuals/ThemeLoadingOverlay';
 import Footer from '@/components/layout/Footer';
+import { SITE_URL } from '@/constants/site';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
   description:
     'Build stunning, customizable profile pages that showcase your skills, projects, and personality. Stand out in the digital world with Prismxy.',
   keywords: 'profile, portfolio, digital identity, personal branding, web development, design',
-  authors: [{ name: 'Prismxy Team' }],
+  authors: [{ name: 'XYIAN', url: 'https://github.com/XYIAN' }],
   creator: 'Prismxy',
   publisher: 'Prismxy',
   formatDetection: {
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL('https://prismxy.com'),
+  metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: '/',
   },
@@ -37,13 +39,13 @@ export const metadata: Metadata = {
     title: 'Prismxy - Create Your Digital Identity',
     description:
       'Build stunning, customizable profile pages that showcase your skills, projects, and personality.',
-    url: 'https://prismxy.com',
+    url: SITE_URL,
     siteName: 'Prismxy',
     images: [
       {
         url: '/icon-lg.png',
-        width: 1200,
-        height: 630,
+        width: 1024,
+        height: 1024,
         alt: 'Prismxy - Digital Identity Platform',
       },
     ],
@@ -51,7 +53,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: 'Prismxy - Create Your Digital Identity',
     description:
       'Build stunning, customizable profile pages that showcase your skills, projects, and personality.',
@@ -68,26 +70,23 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: 'your-google-verification-code',
-  },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <link rel="icon" href="/icon1.png" />
-        <link rel="apple-touch-icon" href="/icon-lg.png" />
         <meta name="theme-color" content="#00d4ff" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
-        />
       </head>
       <body className={inter.className}>
         <PrimeReactProvider>
           <PrismBackground />
+          <ThemeLoadingOverlay />
           <div className="min-h-screen flex flex-col">
             <main className="flex-1">{children}</main>
             <Footer />
