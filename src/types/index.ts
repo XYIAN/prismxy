@@ -220,17 +220,4 @@ export interface Badge {
   description: string;
 }
 
-export interface AnimationConfig {
-  duration: number;
-  easing: string;
-  delay?: number;
-}
 
-export interface PrismParticle {
-  id: string;
-  x: number;
-  y: number;
-  size: number;
-  color: string;
-  velocity: { x: number; y: number };
-}

@@ -41,11 +41,8 @@ This is a UI prototype. There is no backend, no database and no sign-in.
 | `/user/[slug]` | Public profile page; `john-doe` and `creative-portfolio` exist, anything else is a 404 |
 | `/privacy`, `/terms` | Placeholder legal pages |
 
-A canvas particle animation (`PrismBackground`) runs behind every page.
-
-The repo also contains components that no page mounts yet: a navbar with a theme switcher, an
-edit-mode toggle, an "easter egg" sparkle effect and a Chart.js stats chart
-(`src/components/layout/Navbar.tsx`, `src/components/common/`, `src/components/visuals/`).
+A canvas particle animation (`PrismBackground`) runs behind every page. The footer has a theme
+switcher; the chosen theme is shared by every component and kept in `localStorage`.
 
 ## Tech stack
 
@@ -58,8 +55,6 @@ edit-mode toggle, an "easter egg" sparkle effect and a Chart.js stats chart
 | PrimeReact / PrimeIcons / PrimeFlex | 10.9.9 / 7.0.0 / 3.3 |
 | Tailwind CSS | 3.4 |
 | Sass | 1.x |
-| Anime.js | 3.2 |
-| Chart.js / react-chartjs-2 | 4.x / 5.x |
 | ESLint | 10 (flat config, `eslint-config-next` 16.5.1) |
 
 PrimeReact and PrimeIcons are pinned to 10.9.9 and 7.0.0, the last MIT-licensed releases.
@@ -90,7 +85,7 @@ src/
   app/          routes (App Router)
   components/   common, landing, dashboard, wizard, profile, portfolio, contact, layout, visuals
   constants/    themes, fonts and the sample profile / portfolio data
-  hooks/        useTheme, useProfile, usePrismAnimation
+  hooks/        useTheme, useProfile
   styles/       shared SCSS
   types/        shared TypeScript types
 public/         background and icon images

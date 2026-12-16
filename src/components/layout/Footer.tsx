@@ -1,3 +1,4 @@
+import ThemeSwitcher from '@/components/common/ThemeSwitcher';
 import React from 'react';
 import Link from 'next/link';
 
@@ -16,6 +17,7 @@ const Footer: React.FC = () => (
           <p className="text-sm opacity-60">
             Create stunning, customizable profile pages that showcase your skills and personality.
           </p>
+          <ThemeSwitcher />
         </div>
 
         {/* Quick Links */}
