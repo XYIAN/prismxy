@@ -68,3 +68,85 @@ test('a theme change reaches every component and survives a reload', async ({ pa
     'rgb(139, 92, 246)'
   );
 });
+
+// A browser in another locale and time zone than the machine that built the pages. Anything that
+// formats numbers or dates with the runtime's own locale renders differently here than on the
+// server, and React reports a hydration mismatch (#418).
+test.describe('a German browser', () => {
+  test.use({ locale: 'de-DE', timezoneId: 'Europe/Berlin' });
+
+  for (const route of ROUTES) {
+    test(`${route} hydrates without errors`, async ({ page }) => {
+      const pageErrors: string[] = [];
+      const consoleErrors: string[] = [];
+      page.on('pageerror', error => pageErrors.push(error.message));
+      page.on('console', message => {
+        // The fixture aborts third-party requests (fonts), which the browser logs as errors.
+        if (message.type() === 'error' && !message.text().startsWith('Failed to load resource')) {
+          consoleErrors.push(message.text());
+        }
+      });
+
+      await page.goto(route);
+      await page.waitForLoadState('networkidle');
+
+      expect(pageErrors).toEqual([]);
+      expect(consoleErrors).toEqual([]);
+    });
+  }
+});
+
+test('a profile made on the dashboard has no dead View link and shows the local date', async ({
+  page,
+}) => {
+  await page.goto('/dashboard');
+
+  // The sample profiles have pages; the two View links point at routes that exist.
+  await expect(page.getByRole('link', { name: 'View' })).toHaveCount(2);
+
+  await page.getByRole('button', { name: 'Create New Profile' }).click();
+  await page.getByRole('dialog').getByRole('textbox').fill('Evening Test');
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: /create/i })
+    .last()
+    .click();
+
+  const card = page
+    .locator('h3', { hasText: 'Evening Test' })
+    .locator('xpath=ancestor::*[contains(@class,"p-card")][1]');
+  await expect(card).toBeVisible({ timeout: 5000 });
+  await expect(card.getByRole('link', { name: 'View' })).toHaveCount(0);
+  await expect(card.getByText('No public page yet')).toBeVisible();
+
+  // The date is the visitor's today, not UTC's.
+  const today = await page.evaluate(() => new Intl.DateTimeFormat('en-US').format(new Date()));
+  await expect(card.getByText(`Created ${today}`)).toBeVisible();
+});
+
+test('the contact page makes no response-time promise', async ({ page }) => {
+  await page.goto('/contact');
+  await expect(page.getByText(/within 24 hours/i)).toHaveCount(0);
+  await expect(page.getByText(/response time/i)).toHaveCount(0);
+});
+
+test('theme switching is announced and keeps keyboard focus on the dropdown', async ({ page }) => {
+  await page.goto('/contact');
+
+  const dropdown = page.locator('footer .p-dropdown');
+  const focusable = dropdown.locator('[tabindex="0"]').first();
+  await focusable.focus();
+  await page.keyboard.press('ArrowDown'); // opens the list
+  await page.keyboard.press('ArrowDown'); // moves to the next theme
+  await page.keyboard.press('Enter'); // picks it
+
+  // While the switch runs, the live region carries the message and focus has not moved.
+  await expect(page.getByRole('status').filter({ hasText: 'Switching theme' })).toBeAttached();
+  await expect(focusable).toBeFocused();
+
+  // After it finishes the status is empty again and focus is still on the dropdown.
+  await expect(page.getByRole('status').filter({ hasText: 'Switching theme' })).toHaveCount(0, {
+    timeout: 5000,
+  });
+  await expect(focusable).toBeFocused();
+});
