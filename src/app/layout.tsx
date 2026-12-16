@@ -8,7 +8,7 @@ import 'primereact/resources/primereact.min.css';
 import 'primeicons/primeicons.css';
 
 // Tailwind CSS
-import 'tailwindcss/tailwind.css';
+import './tailwind.css';
 
 import { PrimeReactProvider } from 'primereact/api';
 import PrismBackground from '@/components/visuals/PrismBackground';

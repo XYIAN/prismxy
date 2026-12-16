@@ -97,7 +97,7 @@ const PortfolioGallery: React.FC = () => {
                 </div>
 
                 <p
-                  className="text-base sm:text-lg mb-4 sm:mb-6 leading-relaxed"
+                  className="text-base sm:text-lg mb-4 sm:mb-6 leading-relaxed sm:leading-7"
                   style={{ color: currentTheme.textSecondary }}
                 >
                   {selectedProject.description}
