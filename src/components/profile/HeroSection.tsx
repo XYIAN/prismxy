@@ -6,6 +6,7 @@ import { useTheme } from '@/hooks';
 import { Card } from 'primereact/card';
 import { Button } from 'primereact/button';
 import Image from 'next/image';
+import { formatNumber } from '@/utils';
 
 const heroSection = PROFILE_DATA.sections.find(section => section.type === 'hero');
 
@@ -97,7 +98,7 @@ const HeroSection: React.FC = () => {
                 className="text-2xl sm:text-3xl font-bold mb-1 sm:mb-2"
                 style={{ color: currentTheme.primary }}
               >
-                {value.toLocaleString()}
+                {formatNumber(value)}
               </div>
               <div
                 className="text-xs sm:text-sm uppercase tracking-wider"

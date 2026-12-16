@@ -54,6 +54,8 @@ const mockProfiles: Profile[] = [
   },
 ];
 
+const SAMPLE_IDS: ReadonlySet<string> = new Set(mockProfiles.map(p => p.id));
+
 export default function Dashboard() {
   const [profiles, setProfiles] = useState<Profile[]>(mockProfiles);
   const [showCreateDialog, setShowCreateDialog] = useState(false);
@@ -115,6 +117,7 @@ export default function Dashboard() {
         {/* Profiles List */}
         <ProfileList
           profiles={profiles}
+          sampleIds={SAMPLE_IDS}
           onDelete={handleDeleteProfile}
           onCreateNew={() => setShowCreateDialog(true)}
         />

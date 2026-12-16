@@ -14,9 +14,11 @@ const ContactSection: React.FC = () => {
     email: '',
     message: '',
   });
+  const [submitted, setSubmitted] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
+    setSubmitted(false);
     setFormData(prev => ({
       ...prev,
       [name]: value,
@@ -25,8 +27,9 @@ const ContactSection: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log('Form submitted:', formData);
+    // There is no backend: nothing is sent or stored. Say so instead of failing silently.
+    setFormData({ name: '', email: '', message: '' });
+    setSubmitted(true);
   };
 
   return (
@@ -200,6 +203,12 @@ const ContactSection: React.FC = () => {
                   placeholder="Tell me about your project..."
                 />
               </div>
+
+              {submitted && (
+                <p role="status" className="text-sm" style={{ color: currentTheme.textSecondary }}>
+                  This is a demo form: nothing was sent or stored.
+                </p>
+              )}
 
               <Button
                 type="submit"

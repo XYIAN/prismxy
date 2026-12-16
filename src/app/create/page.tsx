@@ -1,13 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Profile } from '@/types';
 import { FONT_OPTIONS, DEFAULT_FONT } from '@/constants/fonts';
 import { THEMES, DEFAULT_THEME } from '@/constants/themes';
 import { Dropdown } from 'primereact/dropdown';
 import { ColorPicker } from 'primereact/colorpicker';
 import { Button } from 'primereact/button';
+import BaseButton from '@/components/common/BaseButton';
 import BaseCard from '@/components/common/BaseCard';
 import WizardHeader from '@/components/wizard/WizardHeader';
 import WizardProgress from '@/components/wizard/WizardProgress';
@@ -57,10 +58,10 @@ const WIZARD_DATA = {
 };
 
 export default function CreateProfile() {
-  const router = useRouter();
   const [currentStep, setCurrentStep] = useState(0);
   const [steps, setSteps] = useState(WIZARD_STEPS);
   const [isLoading, setIsLoading] = useState(false);
+  const [isFinished, setIsFinished] = useState(false);
   const [nameError, setNameError] = useState('');
   const [isCheckingName, setIsCheckingName] = useState(false);
 
@@ -145,8 +146,9 @@ export default function CreateProfile() {
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 2000));
 
-    // Navigate to the new profile
-    router.push(`/user/${profileData.slug}`);
+    // Profiles are not stored anywhere yet, so there is no page to navigate to.
+    setIsLoading(false);
+    setIsFinished(true);
   };
 
   const renderAppearanceStep = () => (
@@ -301,6 +303,31 @@ export default function CreateProfile() {
         return null;
     }
   };
+
+  if (isFinished) {
+    return (
+      <div className="min-h-screen py-8 px-4 sm:py-12">
+        <div className="max-w-2xl mx-auto">
+          <BaseCard className="border-0 shadow-lg text-center py-10">
+            <i className="pi pi-check-circle text-4xl mb-4" />
+            <h1 className="text-2xl font-semibold mb-3">Wizard complete</h1>
+            <p className="opacity-80 mb-6">
+              Prismxy is a front-end prototype, so &ldquo;{profileData.name}&rdquo; was not saved
+              and has no page of its own. Look at a sample profile instead.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link href="/user/john-doe">
+                <BaseButton>View a sample profile</BaseButton>
+              </Link>
+              <Link href="/dashboard">
+                <BaseButton variant="ghost">Back to dashboard</BaseButton>
+              </Link>
+            </div>
+          </BaseCard>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen py-8 px-4 sm:py-12">
