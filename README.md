@@ -26,7 +26,8 @@ This is a UI prototype. There is no backend, no database and no sign-in.
   which is a 404 unless the slug is one of the two sample profiles, because the new profile is
   never stored.
 - The contact form does not send messages.
-- The privacy policy and terms pages contain placeholder text, not a real policy.
+- `/privacy` describes what the prototype does with data; there are no terms of service because
+  there is no service.
 
 ## What is in it
 
@@ -39,7 +40,7 @@ This is a UI prototype. There is no backend, no database and no sign-in.
 | `/create` | Four-step profile wizard: name, appearance (theme, font, colours), sections, preview |
 | `/dashboard` | List of sample profiles with create and delete, in memory |
 | `/user/[slug]` | Public profile page; `john-doe` and `creative-portfolio` exist, anything else is a 404 |
-| `/privacy`, `/terms` | Placeholder legal pages |
+| `/privacy` | What the prototype does and does not do with data |
 
 A canvas particle animation (`PrismBackground`) runs behind every page.
 
