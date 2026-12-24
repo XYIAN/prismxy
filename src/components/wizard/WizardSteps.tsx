@@ -22,7 +22,7 @@ const WizardSteps: React.FC<WizardStepsProps> = ({ steps, currentStep, onStepCli
         {steps.map((step, index) => (
           <div
             key={step.id}
-            className={`flex items-center space-x-2 cursor-pointer ${
+            className={`flex items-center gap-2 cursor-pointer ${
               index <= currentStep ? 'opacity-100' : 'opacity-40'
             }`}
             onClick={() => index <= currentStep && onStepClick(index)}

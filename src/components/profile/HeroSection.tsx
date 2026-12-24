@@ -6,6 +6,7 @@ import { useTheme } from '@/hooks';
 import { Card } from 'primereact/card';
 import { Button } from 'primereact/button';
 import Image from 'next/image';
+import { formatNumber } from '@/utils';
 
 const heroSection = PROFILE_DATA.sections.find(section => section.type === 'hero');
 
@@ -62,7 +63,7 @@ const HeroSection: React.FC = () => {
 
           {/* Name */}
           <h1
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mb-3 sm:mb-4 leading-tight"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mb-3 sm:mb-4 leading-tight sm:leading-10 md:leading-none"
             style={{ color: currentTheme.primary }}
           >
             {heroContent.name}
@@ -78,7 +79,7 @@ const HeroSection: React.FC = () => {
 
           {/* Bio */}
           <p
-            className="text-base sm:text-lg max-w-2xl mx-auto mb-8 sm:mb-12 leading-relaxed px-4"
+            className="text-base sm:text-lg max-w-2xl mx-auto mb-8 sm:mb-12 leading-relaxed sm:leading-7 px-4"
             style={{ color: currentTheme.textSecondary }}
           >
             {heroContent.bio}
@@ -97,7 +98,7 @@ const HeroSection: React.FC = () => {
                 className="text-2xl sm:text-3xl font-bold mb-1 sm:mb-2"
                 style={{ color: currentTheme.primary }}
               >
-                {value.toLocaleString()}
+                {formatNumber(value)}
               </div>
               <div
                 className="text-xs sm:text-sm uppercase tracking-wider"

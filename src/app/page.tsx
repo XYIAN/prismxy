@@ -25,50 +25,50 @@ const LANDING_DATA = {
         icon: 'pi pi-palette',
         title: 'Customizable Themes',
         description:
-          'Choose from beautiful themes or create your own with our color picker and font selector.',
-        gradient: 'bg-gradient-to-r from-cyan-400 to-blue-500',
+          'Pick a theme and a font, or set your own colors with the color picker in the profile wizard.',
+        gradient: 'bg-linear-to-r/srgb from-cyan-400 to-blue-500',
       },
       {
         icon: 'pi pi-th-large',
         title: 'Flexible Sections',
         description:
           'Add, remove, and reorder sections to match your needs. Hero, skills, portfolio, and more.',
-        gradient: 'bg-gradient-to-r from-purple-400 to-pink-500',
+        gradient: 'bg-linear-to-r/srgb from-purple-400 to-pink-500',
       },
       {
         icon: 'pi pi-mobile',
         title: 'Mobile First',
         description:
-          'Responsive design that looks perfect on all devices - desktop, tablet, and mobile.',
-        gradient: 'bg-gradient-to-r from-green-400 to-teal-500',
+          'A responsive layout that adapts to desktop, tablet, and mobile screens.',
+        gradient: 'bg-linear-to-r/srgb from-green-400 to-teal-500',
       },
       {
         icon: 'pi pi-bolt',
         title: 'Lightning Fast',
         description:
-          'Built with Next.js for optimal performance and SEO. Your profile loads in milliseconds.',
-        gradient: 'bg-gradient-to-r from-orange-400 to-red-500',
+          'Built with Next.js, so pages are prerendered at build time and served as static files.',
+        gradient: 'bg-linear-to-r/srgb from-orange-400 to-red-500',
       },
       {
         icon: 'pi pi-share-alt',
-        title: 'Easy Sharing',
+        title: 'Profile Pages',
         description:
-          'Get a unique URL for your profile. Share it on social media, resumes, or business cards.',
-        gradient: 'bg-gradient-to-r from-indigo-400 to-purple-500',
+          'Each profile gets its own /user/<name> page. In this prototype only two sample profiles exist.',
+        gradient: 'bg-linear-to-r/srgb from-indigo-400 to-purple-500',
       },
       {
-        icon: 'pi pi-chart-line',
-        title: 'Analytics',
+        icon: 'pi pi-github',
+        title: 'Open Source',
         description:
-          'Track profile views, visitor analytics, and see which sections are most popular.',
-        gradient: 'bg-gradient-to-r from-pink-400 to-rose-500',
+          'Prismxy is a front-end prototype released under the MIT license. Read the code on GitHub.',
+        gradient: 'bg-linear-to-r/srgb from-pink-400 to-rose-500',
       },
     ],
   },
   cta: {
-    title: 'Ready to Create Your Digital Identity?',
+    title: 'Ready to Try It?',
     description:
-      'Join thousands of professionals who trust Prismxy to showcase their work and skills.',
+      'Walk through the profile wizard and see how a Prismxy page comes together. Nothing is saved or sent anywhere.',
     actionText: 'Get Started Now',
     actionHref: '/create',
   },

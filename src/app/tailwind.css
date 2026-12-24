@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Tailwind 3 values for the palette colours this app uses (v4 changed the defaults). */
+  --color-blue-500: #3b82f6;
+  --color-cyan-400: #22d3ee;
+  --color-gray-200: #e5e7eb;
+  --color-teal-500: #14b8a6;
+  --color-rose-500: #f43f5e;
+  --color-red-500: #ef4444;
+  --color-purple-500: #a855f7;
+  --color-pink-500: #ec4899;
+  --color-red-400: #f87171;
+  --color-green-800: #166534;
+  --color-gray-800: #1f2937;
+  --color-gray-600: #4b5563;
+  --color-purple-400: #c084fc;
+  --color-pink-400: #f472b6;
+  --color-orange-400: #fb923c;
+  --color-indigo-400: #818cf8;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-green-100: #dcfce7;
+  --color-gray-100: #f3f4f6;
+
+  --color-primary-50: #f0fdfa;
+  --color-primary-100: #ccfbf1;
+  --color-primary-200: #99f6e4;
+  --color-primary-300: #5eead4;
+  --color-primary-400: #2dd4bf;
+  --color-primary-500: #14b8a6;
+  --color-primary-600: #0d9488;
+  --color-primary-700: #0f766e;
+  --color-primary-800: #115e59;
+  --color-primary-900: #134e4a;
+
+  --animate-fade-in: fadeIn 0.5s ease-in-out;
+  --animate-slide-up: slideUp 0.5s ease-out;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-sparkle: sparkle 1.5s ease-in-out infinite;
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes slideUp {
+    0% {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes glow {
+    0% {
+      box-shadow: 0 0 5px rgba(20, 184, 166, 0.5);
+    }
+    100% {
+      box-shadow: 0 0 20px rgba(20, 184, 166, 0.8);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes sparkle {
+    0%,
+    100% {
+      opacity: 0;
+      transform: scale(0);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+/* Keep Tailwind 3 preflight behaviours that v4 changed. The PrimeReact layer is lower than base here,
+   so without these its buttons and inputs lose their background and corner radius, and the
+   placeholder and bare-border colours change. */
+@layer base {
+  /* v3 drew a bare `border` in gray-200; v4 uses currentColor. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #e5e7eb;
+  }
+
+  button,
+  input,
+  select,
+  optgroup,
+  textarea,
+  ::file-selector-button {
+    border-radius: revert-layer;
+  }
+
+  /* Buttons stay transparent (v3 preflight did that too); inputs took PrimeReact's background. */
+  input,
+  select,
+  optgroup,
+  textarea {
+    background-color: revert-layer;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #9ca3af;
+  }
+}

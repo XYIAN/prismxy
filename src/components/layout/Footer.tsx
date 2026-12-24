@@ -1,5 +1,9 @@
+import ThemeSwitcher from '@/components/common/ThemeSwitcher';
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
+import pkg from '../../../package.json';
+import { REPO_URL } from '@/constants/site';
 
 const Footer: React.FC = () => (
   <footer className="w-full py-8 px-4 sm:py-12 backdrop-blur-lg bg-white/5 border-t border-white/10">
@@ -9,13 +13,14 @@ const Footer: React.FC = () => (
         <div className="space-y-4">
           <div className="flex items-center space-x-3">
             <div className="relative w-8 h-8">
-              <img src="/icon1.png" alt="Prismxy" className="object-cover rounded-lg" />
+              <Image src="/icon1.png" alt="Prismxy" fill sizes="32px" className="object-cover rounded-lg" />
             </div>
             <span className="text-lg font-bold text-gradient">Prismxy</span>
           </div>
           <p className="text-sm opacity-60">
             Create stunning, customizable profile pages that showcase your skills and personality.
           </p>
+          <ThemeSwitcher />
         </div>
 
         {/* Quick Links */}
@@ -59,12 +64,6 @@ const Footer: React.FC = () => (
                 Dashboard
               </Link>
             </li>
-            <li>
-              <span className="opacity-60">Custom Themes</span>
-            </li>
-            <li>
-              <span className="opacity-60">Analytics</span>
-            </li>
           </ul>
         </div>
 
@@ -78,15 +77,12 @@ const Footer: React.FC = () => (
               </Link>
             </li>
             <li>
-              <Link href="/terms" className="opacity-60 hover:opacity-100 transition-opacity">
-                Terms of Service
-              </Link>
-            </li>
-            <li>
-              <span className="opacity-60">Cookie Policy</span>
-            </li>
-            <li>
-              <span className="opacity-60">GDPR</span>
+              <a
+                href={`${REPO_URL}/blob/main/LICENSE`}
+                className="opacity-60 hover:opacity-100 transition-opacity"
+              >
+                MIT License
+              </a>
             </li>
           </ul>
         </div>
@@ -95,12 +91,16 @@ const Footer: React.FC = () => (
       {/* Bottom Section */}
       <div className="mt-8 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
         <p className="text-xs opacity-60">
-          © {new Date().getFullYear()} Prismxy. All rights reserved.
+          Open source under the{' '}
+          <a href={`${REPO_URL}/blob/main/LICENSE`} className="underline">
+            MIT License
+          </a>
+          .
         </p>
         <div className="flex items-center space-x-4 text-xs opacity-60">
           <span>Made with ❤️ for creators</span>
           <span>•</span>
-          <span>Version 0.7.0</span>
+          <span>Version {pkg.version}</span>
         </div>
       </div>
     </div>

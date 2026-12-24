@@ -83,7 +83,7 @@ const BaseInput: React.FC<BaseInputProps> = ({
 
       {error && (
         <div className="text-red-400 text-sm mt-1 flex items-center gap-1">
-          <i className="pi pi-exclamation-triangle text-xs" />
+          <i className="pi pi-exclamation-triangle text-xs leading-4!" />
           {error}
         </div>
       )}
