@@ -70,7 +70,7 @@ const PortfolioGallery: React.FC = () => {
                     className="p-2 rounded-full hover:bg-white/10 transition-colors touch-manipulation"
                     style={{ color: currentTheme.text }}
                   >
-                    <i className="pi pi-times text-xl sm:text-2xl" />
+                    <i className="pi pi-times text-xl leading-7! sm:text-2xl sm:leading-8!" />
                   </button>
                 </div>
 

@@ -309,7 +309,7 @@ export default function CreateProfile() {
       <div className="min-h-screen py-8 px-4 sm:py-12">
         <div className="max-w-2xl mx-auto">
           <BaseCard className="border-0 shadow-lg text-center py-10">
-            <i className="pi pi-check-circle text-4xl mb-4" />
+            <i className="pi pi-check-circle text-4xl leading-10! mb-4" />
             <h1 className="text-2xl font-semibold mb-3">Wizard complete</h1>
             <p className="opacity-80 mb-6">
               Prismxy is a front-end prototype, so &ldquo;{profileData.name}&rdquo; was not saved
