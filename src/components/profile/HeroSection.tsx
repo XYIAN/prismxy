@@ -44,7 +44,7 @@ const HeroSection: React.FC = () => {
           {/* Avatar */}
           <div className="relative inline-block mb-6 sm:mb-8">
             <div
-              className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full mx-auto mb-4 sm:mb-6 overflow-hidden border-4"
+              className="relative w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full mx-auto mb-4 sm:mb-6 overflow-hidden border-4"
               style={{ borderColor: currentTheme.primary }}
             >
               <Image
